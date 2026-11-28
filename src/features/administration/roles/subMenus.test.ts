@@ -28,6 +28,9 @@ describe("sub-menu catalogue", () => {
     expect(tabs("communication.home")).toEqual(expect.arrayContaining(["log", "usage"]));
     expect(tabs("fees.home")).toEqual(expect.arrayContaining(["previous-dues", "gateways", "gateway-activity"]));
     expect(tabs("reports.home")).toEqual(expect.arrayContaining(["library", "favourites", "library-usage"]));
+    expect(tabs("examinations.home")).toContain("assessment");
+    expect(tabs("transport.home")).toEqual(expect.arrayContaining(["dashboard", "alerts"]));
+    expect(tabs("parent-portal.home")).toEqual(expect.arrayContaining(["overview", "track-bus", "ask-ai"]));
     expect(tabs("appraisal.questions")).toEqual(["questions", "criteria", "templates"]);
     expect(tabs("custom-reports.home")).toEqual(["mine", "new", "shared", "favourites"]);
     expect(tabs("progress-cards.home")).toEqual(["generate", "published", "coscholastic", "templates", "grading"]);

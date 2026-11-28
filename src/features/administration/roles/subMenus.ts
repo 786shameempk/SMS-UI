@@ -48,11 +48,17 @@ export const SUB_MENU_CATALOG: readonly SubMenuPage[] = [
     title: "Timetable",
     tabs: [t("class-section", "Class/Section View"), t("teacher", "Teacher View"), t("student-parent", "Student/Parent View"), t("periods", "Periods"), t("rooms", "Rooms"), t("substitutions", "Substitutions")],
   },
-  { routeId: "examinations.home", matrixModule: "Examinations", title: "Examinations", tabs: [t("exams", "Exams"), t("marks-entry", "Marks Entry"), t("results-ranking", "Results & Ranking"), t("report-cards", "Report Cards"), t("transcript", "Transcript")] },
+  { routeId: "examinations.home", matrixModule: "Examinations", title: "Examinations", tabs: [t("exams", "Exams"), t("assessment", "Assessment"), t("marks-entry", "Marks Entry"), t("results-ranking", "Results & Ranking"), t("report-cards", "Report Cards"), t("transcript", "Transcript")] },
   { routeId: "custom-reports.home", matrixModule: "Reports & Analytics", title: "Custom Report Generator", tabs: [t("mine", "My Custom Reports"), t("new", "Create New Report"), t("shared", "Shared Reports"), t("favourites", "Favourite Reports")] },
   { routeId: "progress-cards.home", matrixModule: "Examinations", title: "Progress Card Generator", tabs: [t("generate", "Generate"), t("published", "Cards and publishing"), t("coscholastic", "Co-scholastic and remarks"), t("templates", "Template library"), t("grading", "Grading configuration")] },
   { routeId: "homework.manage", matrixModule: "Homework", title: "Homework", tabs: [t("homework", "Homework"), t("resources", "Learning Resources"), t("progress", "Progress Overview")] },
   { routeId: "homework.mine", matrixModule: "Homework", title: "My Homework", tabs: [t("homework", "My Homework"), t("resources", "Resources")] },
+  {
+    routeId: "parent-portal.home",
+    matrixModule: "Parent Portal",
+    title: "Parent Portal",
+    tabs: [t("overview", "Overview"), t("attendance", "Attendance"), t("homework", "Homework"), t("exams", "Exam Results"), t("fees", "Fees"), t("messages", "Messages"), t("leave", "Leave"), t("track-bus", "Track bus"), t("notifications", "Notifications"), t("ask-ai", "Ask School AI"), t("learning", "Learning profile")],
+  },
   { routeId: "study-materials.home", matrixModule: "Study Materials", title: "Study Materials", tabs: [t("browse", "Browse"), t("mine", "My materials")] },
   {
     routeId: "staff.list",
@@ -84,7 +90,7 @@ export const SUB_MENU_CATALOG: readonly SubMenuPage[] = [
     routeId: "transport.home",
     matrixModule: "Transport Management",
     title: "Transport",
-    tabs: [t("routes", "Routes & Stops"), t("buses", "Buses"), t("drivers", "Drivers"), t("assignments", "Student Assignment"), t("live", "Live Tracking"), t("setup", "Tracking setup"), t("driver", "Driver trip")],
+    tabs: [t("dashboard", "Dashboard"), t("routes", "Routes & Stops"), t("buses", "Buses"), t("drivers", "Drivers"), t("assignments", "Student Assignment"), t("alerts", "Alerts"), t("live", "Live Tracking"), t("setup", "Tracking setup"), t("driver", "Driver trip")],
   },
   {
     routeId: "hostel.home",
