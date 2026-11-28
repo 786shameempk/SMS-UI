@@ -173,6 +173,10 @@ services:
       ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=CampusServiceDb;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
       # Parent/student "my child's bus" asks AcademicService whose children they are.
       Services__AcademicServiceUrl: http://academicservice:8080/
+      # Transport alerts (maintenance due, document/licence expiry) are sent through EngagementService.
+      Services__EngagementServiceUrl: http://engagementservice:8080/
+      ServiceAuth__Secret: ${SERVICE_AUTH_SECRET:?SERVICE_AUTH_SECRET is required}
+      TransportAlerts__IntervalMinutes: ${TRANSPORT_ALERT_INTERVAL_MINUTES:-60}
       # Personal data kept only as long as needed (days; 0 = keep). See docs/missing-features/07-qr-certificates-visitor-passes.md.
       Retention__VisitorIdProofDays: ${RETENTION_VISITOR_ID_PROOF_DAYS:-90}
       Retention__VisitorScanDays: ${RETENTION_VISITOR_SCAN_DAYS:-90}

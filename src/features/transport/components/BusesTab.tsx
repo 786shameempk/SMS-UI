@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Eye, Pencil, Plus, Trash2 } from "lucide-react";
+import VehicleDetailDialog from "./fleet/VehicleDetailDialog";
 import toast from "react-hot-toast";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ export default function BusesTab() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Bus | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Bus | null>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
 
   const { data: buses = [], isLoading, isError, refetch } = useQuery({ queryKey: ["transport", "buses"], queryFn: listBuses });
 
@@ -98,6 +100,10 @@ export default function BusesTab() {
         const bus = row.original;
         return (
           <RowActions>
+            <DropdownMenuItem onClick={() => setDetailId(bus.id)}>
+              <Eye className="w-3.5 h-3.5" />
+              {t("Vehicle details")}
+            </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
                 setEditing(bus);
@@ -147,6 +153,8 @@ export default function BusesTab() {
           else await createMutation.mutateAsync(values);
         }}
       />
+
+      <VehicleDetailDialog busId={detailId} open={detailId !== null} onOpenChange={(v) => !v && setDetailId(null)} />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
