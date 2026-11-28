@@ -10,6 +10,9 @@ vi.mock("../components/StudentAssignmentsTab", () => ({ default: () => <div>assi
 vi.mock("../components/LiveTrackingTab", () => ({ default: () => <div>live tab</div> }));
 vi.mock("../components/TrackingSetupTab", () => ({ default: () => <div>setup tab</div> }));
 vi.mock("../components/DriverTripTab", () => ({ default: () => <div>driver trip tab</div> }));
+vi.mock("../components/fleet/AlertsTab", () => ({ default: () => <div>alerts tab</div> }));
+vi.mock("../components/fleet/FleetDashboardTab", () => ({ default: () => <div>dashboard tab</div> }));
+vi.mock("../components/fleet/VehicleDetailDialog", () => ({ default: () => null }));
 
 const perms = (...granted: string[]) => Object.fromEntries(granted.map((g) => [g, true])) as unknown as ModulePermissions;
 
@@ -34,7 +37,18 @@ describe("Transport page access", () => {
     expect(screen.getByRole("tab", { name: "Buses" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Tracking setup" })).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: "Driver trip" })).not.toBeInTheDocument();
-    expect(screen.getByText("routes tab")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Dashboard" })).toBeInTheDocument();
+    expect(screen.getByText("dashboard tab")).toBeInTheDocument();
+  });
+
+  it("the Alerts tab needs the Configure transport alerts action", () => {
+    signIn("staff", {}, perms("transport", "Staff.Managed", "Transport.Manage"));
+    const { unmount } = renderWithProviders(<TransportManagementPage />);
+    expect(screen.queryByRole("tab", { name: "Alerts" })).not.toBeInTheDocument();
+    unmount();
+    signIn("staff", {}, perms("transport", "Staff.Managed", "Transport.Manage", "Transport.ConfigureAlerts"));
+    renderWithProviders(<TransportManagementPage />);
+    expect(screen.getByRole("tab", { name: "Alerts" })).toBeInTheDocument();
   });
 
   it("a Transport role with neither action is told to ask an administrator", () => {
